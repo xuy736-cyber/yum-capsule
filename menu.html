@@ -7,14 +7,14 @@
   <meta name="description" content="Let a little food capsule choose your next meal. Keep your own menu and food memories.">
   <title>My little food collection · Yum Capsule</title>
   <link rel="stylesheet" href="styles.css?v=3">
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body data-page="menu">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><a class="brand" href="index.html">Yum Capsule</a><nav aria-label="Main navigation"><a href="menu.html" aria-current="page">My Menu</a><a href="diary.html">Food Diary</a></nav></header>
   <p id="storage-warning" class="storage-warning" role="alert" hidden></p>
   <noscript><p class="storage-warning">Please turn on JavaScript to pick meals and save your food diary.</p></noscript>
-  <main id="main" class="page"><h1>My little<br>food collection</h1><p class="page-intro">Keep your favorite meals in one place, ready for the next spin. Start with our four ideas, or add your own.</p>
+  <main id="main" class="page"><h1>My little<br>food collection</h1><p class="page-intro">Keep your favorite meals in one place, ready for the next spin. Explore 40 starter ideas, from noodles and rice bowls to brunch and sweet treats. Remove anything you do not like, or add your own.</p>
 <div class="two-col"><form class="paper" id="meal-form"><h2>Add a meal</h2><label for="meal-name">Meal name</label><input id="meal-name" name="meal" type="text" placeholder="e.g. Tomato pasta" maxlength="80" required><label for="meal-type">Where is it from?</label><select id="meal-type"><option>Homemade</option><option>Takeout</option></select><button class="button" type="submit">Add to my machine</button><p id="menu-status" class="form-note" role="status"></p></form>
 <section><div class="section-top"><h2>Inside my machine</h2><span id="meal-count" class="date"></span></div><ul id="meal-list" class="meal-list"></ul><p class="form-note"><a class="text-link" href="index.html">Ready for a surprise?</a></p></section></div></main>
   <div id="notice" class="notice" role="status" aria-live="polite" hidden><span id="notice-text"></span><button id="undo" type="button" hidden>Undo</button></div>

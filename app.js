@@ -6,7 +6,50 @@
   const page = document.body.dataset.page;
   const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
-  const initial = () => ({version:1, meals:[{id:'curry',name:'Curry rice',type:'Homemade'},{id:'ramen',name:'Ramen',type:'Takeout'},{id:'sandwich',name:'Sandwich',type:'Homemade'},{id:'croissant',name:'Croissant',type:'Takeout'}], memories:[], lastPick:null, category:'All', draft:null, sound:true});
+  // Keep starter IDs stable so existing menus can be expanded without duplicates.
+  const starterMeals = [
+    ['curry', 'Curry rice', 'Homemade'],
+    ['ramen', 'Ramen', 'Takeout'],
+    ['sandwich', 'Sandwich', 'Homemade'],
+    ['croissant', 'Croissant', 'Takeout'],
+    ['tomato-eggs', 'Tomato & eggs with rice', 'Homemade'],
+    ['egg-fried-rice', 'Egg fried rice', 'Homemade'],
+    ['scallion-noodles', 'Scallion oil noodles', 'Homemade'],
+    ['dumplings', 'Pan-fried dumplings', 'Homemade'],
+    ['wonton-soup', 'Wonton soup', 'Homemade'],
+    ['congee', 'Chicken congee', 'Homemade'],
+    ['mapo-tofu', 'Mapo tofu with rice', 'Homemade'],
+    ['beef-broccoli', 'Beef & broccoli rice bowl', 'Homemade'],
+    ['tomato-pasta', 'Tomato pasta', 'Homemade'],
+    ['pesto-pasta', 'Pesto pasta', 'Homemade'],
+    ['salmon-rice', 'Salmon rice bowl', 'Homemade'],
+    ['avocado-toast', 'Avocado toast', 'Homemade'],
+    ['omelet', 'Mushroom omelet', 'Homemade'],
+    ['chicken-salad', 'Chicken salad', 'Homemade'],
+    ['kimchi-rice', 'Kimchi fried rice', 'Homemade'],
+    ['udon', 'Stir-fried udon', 'Homemade'],
+    ['pancakes', 'Banana pancakes', 'Homemade'],
+    ['yogurt-bowl', 'Yogurt & fruit bowl', 'Homemade'],
+    ['sushi', 'Sushi rolls', 'Takeout'],
+    ['poke', 'Poke bowl', 'Takeout'],
+    ['bibimbap', 'Bibimbap', 'Takeout'],
+    ['korean-chicken', 'Korean fried chicken', 'Takeout'],
+    ['pho', 'Beef pho', 'Takeout'],
+    ['pad-thai', 'Pad Thai', 'Takeout'],
+    ['thai-curry', 'Thai green curry', 'Takeout'],
+    ['malatang', 'Malatang', 'Takeout'],
+    ['beef-noodles', 'Braised beef noodle soup', 'Takeout'],
+    ['dim-sum', 'Dim sum', 'Takeout'],
+    ['roast-duck', 'Roast duck over rice', 'Takeout'],
+    ['pizza', 'Margherita pizza', 'Takeout'],
+    ['burger', 'Burger & fries', 'Takeout'],
+    ['burrito', 'Burrito bowl', 'Takeout'],
+    ['tacos', 'Tacos', 'Takeout'],
+    ['falafel', 'Falafel wrap', 'Takeout'],
+    ['bagel', 'Bagel with cream cheese', 'Takeout'],
+    ['waffles', 'Strawberry waffles', 'Takeout']
+  ].map(([id,name,type]) => ({id,name,type}));
+  const initial = () => ({version:1, starterVersion:2, meals:starterMeals.map(m=>({...m})), memories:[], lastPick:null, category:'All', draft:null, sound:true});
   let data, writable = true, busy = false, undoAction = null, noticeTimer;
   function warn(message) { const box=$('#storage-warning'); box.textContent=message; box.hidden=false; }
   const validMeal = m => m && typeof m.id==='string' && typeof m.name==='string' && m.name.length>0 && m.name.length<=80 && ['Homemade','Takeout'].includes(m.type);
@@ -29,6 +72,14 @@
     if (!writable) { warn('Saving is unavailable in this browser. Your changes have not been saved.'); return false; }
     try { localStorage.setItem(KEY,JSON.stringify(next)); data=next; console.info(`[Yum Capsule] ${action}`); return true; }
     catch (error) { warn('Could not save. Browser storage may be full or blocked. Your previous records are safe; please free space and try again.'); console.warn('[Yum Capsule] Save failed:',error.name); return false; }
+  }
+  // Add the 36 new choices once. Preserve personal meals, memories, drafts,
+  // preferences, and any of the original four meals the user already removed.
+  if (writable && (data.starterVersion || 1) < 2) {
+    const additions = starterMeals.slice(4).filter(meal => !data.meals.some(existing =>
+      existing.id === meal.id || (existing.name.trim().toLocaleLowerCase() === meal.name.toLocaleLowerCase() && existing.type === meal.type)
+    ));
+    save({...data, starterVersion:2, meals:[...data.meals, ...additions]}, 'Starter menu expanded');
   }
   function el(tag,text,className) { const node=document.createElement(tag); if(text!==undefined)node.textContent=text; if(className)node.className=className; return node; }
   function link(text,href,className='text-link') { const node=el('a',text,className); node.href=href; return node; }

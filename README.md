@@ -6,7 +6,7 @@ A meal picker and food diary built with HTML, CSS, and vanilla JavaScript for �
 
 https://xuy736-cyber.github.io/yum-capsule/
 
-1. Add your favorite meals in My Menu (four editable starter ideas are included).
+1. Add your favorite meals in My Menu (40 editable starter ideas (20 homemade and 20 takeout) are included).
 2. Choose All, Homemade, or Takeout and turn the machine. When more than one meal matches, consecutive picks do not repeat.
 3. Choose “Eat this today”, add a date, mood, and optional note, and save to your diary.
 4. Edit memories or delete meals and memories with an Undo option.
@@ -16,6 +16,8 @@ The buttons play soft synthesized sounds and release little CSS food drawings. S
 ## Remembering
 
 Menu, memories, last pick, category, sound preference, and a writing draft use localStorage under `yum-capsule-v1`. Records stay in the same browser and device; clearing browser data removes them. Private browsing may remove them when the session ends. Storage errors are shown instead of claiming that an unsaved change was saved. There is no account or cloud sync.
+
+Existing menus receive the 36 new starter choices once, without replacing personal meals or diary entries. Removed choices stay removed after the update.
 
 ## Files
 
