@@ -62,3 +62,8 @@ input[type=date] { width:100%; min-width:0; border:1px solid #a78b70; border-rad
 .food-egg::after { content:''; position:absolute; left:7px; top:7px; width:12px; height:12px; border-radius:50%; background:#f1bd41; }
 @keyframes food-flight { 0% { opacity:0; transform:translate(-50%,-50%) scale(.35); } 15% { opacity:1; } 75% { opacity:1; } 100% { opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(.8); } }
 @media(max-width:680px) { .site-header nav { margin-left:0; } .site-header { column-gap:20px; row-gap:14px; } .sound-toggle { font-size:14px; } }
+
+/* Compact menu heading with a natural single line on standard screens. */
+body[data-page="menu"] .page { margin-top:32px; }
+body[data-page="menu"] .page > h1 { max-width:none; font-size:clamp(1.8rem,4.5vw,3.25rem); line-height:1.15; letter-spacing:-.5px; margin-bottom:16px; }
+body[data-page="menu"] .two-col { margin-top:28px; }
